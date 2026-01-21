@@ -1,0 +1,87 @@
+{% load static %}
+{% load cart_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SpyFood | Menu</title>
+
+<style>
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f8fafc;
+    padding: 40px;
+}
+
+.menu-box {
+    max-width: 900px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.controls a, .add-btn {
+    padding: 6px 12px;
+    margin: 0 4px;
+    background: #d4a373;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.remove {
+    background: #ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Menu</h1>
+
+<div class="menu-box">
+
+{% for food in foods %}
+    <div class="item">
+
+        <div>
+            <strong>{{ food.title }}</strong><br>
+            ₹{{ food.price_discounted|default:food.price_original }}
+        </div>
+
+        {% if food.id|stringformat:"s" in cart %}
+            <!-- SAME CART UI -->
+            <div class="controls">
+                <a href="{% url 'update_cart' food.id 'dec' %}">−</a>
+                <span>{{ cart|get_item:food.id }}</span>
+                <a href="{% url 'update_cart' food.id 'inc' %}">+</a>
+                <a href="{% url 'update_cart' food.id 'remove' %}" class="remove">
+                    Remove
+                </a>
+            </div>
+        {% else %}
+            <!-- ADD TO CART -->
+            <form method="POST" action="{% url 'add_to_cart' food.id %}">
+                {% csrf_token %}
+                <button class="add-btn" type="submit">
+                    Add to Cart
+                </button>
+            </form>
+        {% endif %}
+
+    </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{% static 'signup.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    <p class="subtext">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+
+        <div class="password-box">
+            <input type="password" name="password" id="password" placeholder="Create password" required>
+            <span id="togglePwd">Show</span>
+        </div>
+
+        <button type="submit" class="signup-btn">
+            Sign Up
+        </button>
+    </form>
+
+    <button class="google-btn">
+        Continue with Google
+    </button>
+
+    <div class="footer-text">
+        By signing up, you agree to our
+        <a href="#">Terms</a> & <a href="#">Privacy Policy</a>
+    </div>
+</div>
+
+<script>
+const pwd = document.getElementById("password");
+const toggle = document.getElementById("togglePwd");
+
+toggle.addEventListener("click", () => {
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        toggle.innerText = "Hide";
+    } else {
+        pwd.type = "password";
+        toggle.innerText = "Show";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -16,7 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from accounts.views import *
+from django.conf.urls.static import static
+from django.conf import settings
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', home, name='home'),
+    path('menu/', menu, name='menu'),
+    path('login/', login_view, name='login'),
+    path('signup/',signup,name='signup'),
+    path('add_food/', add_food, name='add_food'),
+    path('cart/add/<int:course_id>/', add_to_cart, name='add_to_cart'),
+    path('add_Food/',add_food,name='add_Food'),
+    path('cart_add/', add_to_cart, name='cart_page'),
+    path('cart/', cart_page, name='cart'),
+    path('cart/update/<int:course_id>/<str:action>/', update_cart, name='update_cart'),
 ]
+
+urlpatterns+=static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

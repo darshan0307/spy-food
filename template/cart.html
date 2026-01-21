@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'cart.css' %}">
+</head>
+
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="navbar">
+    <div class="logo">
+        <span>SpyFood</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="">Home</a></li>
+    </ul>
+
+    <div class="auth-buttons">
+        {% if request.user.is_authenticated %}
+            <span style="font-size:14px;">Hi, {{ request.user.username }}</span>
+            <a href="" class="login">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="login">Login</a>
+            <a href="{% url 'signup' %}" class="signup">Sign Up</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- ================= CART ================= -->
+<div class="container">
+    <h2>My Cart</h2>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="item">
+            <img src="{{ item.course.image.url }}">
+
+            <div class="course-info">
+                <strong>{{ item.course.title }}</strong>
+                <span>₹{{ item.price }} × {{ item.quantity }}</span>
+            </div>
+
+            <div class="quantity-controls">
+                <a href="{% url 'update_cart' item.course.id 'dec' %}">−</a>
+                {{ item.quantity }}
+                <a href="{% url 'update_cart' item.course.id 'inc' %}">+</a>
+            </div>
+
+            <div class="subtotal">
+                ₹{{ item.subtotal }}
+                <a href="{% url 'update_cart' item.course.id 'remove' %}" class="remove">Remove</a>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="total">
+            <div>Total Items: {{ total_items }}</div>
+            <div>Total Price: ₹{{ total_price }}</div>
+        </div>
+
+        <a href="{% url 'checkout_page' %}" class="checkout-btn">
+            Proceed to Checkout
+        </a>
+
+    {% else %}
+        <div class="empty-cart">
+            <h3 class="a">Your cart is empty</h3>
+            <a href="{% url 'menu' %}" class="btn-add-course">
+                Explore Food
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

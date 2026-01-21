@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SpyFood Login</title>
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+<body>
+        <div class="logo">Spyfood</div>
+        <div class="login-card">
+            <h2>Login</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label>Email</label>
+                <input type="email" name="email" placeholder="username@gmail.com" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Password" required>
+                <div class="forgot">Forgot Password?</div>
+                <button class="btn" type="submit">Sign in</button>
+                <div class="or">or continue with</div>
+                <div class="social">
+                    <button>G</button>
+                    <button>Git</button>
+                    <button>F</button>
+                </div>
+                <div class="register">
+                    Don’t have an account? <a href="{% url 'signup' %}"><span>Register for free</span></a>
+                </div>
+            </form>
+        </div>
+    
+</body>
+</html>  

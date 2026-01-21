@@ -1,0 +1,119 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Inter, system-ui, sans-serif;
+}
+.container{
+    background-image: url(./images/food1.avif);
+}
+
+:root{
+    --bg:#0c0c0c;
+    --card:#111;
+    --border:#1f1f1f;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --accent:#24cfa6;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--bg);
+    color:var(--text);
+}
+.container{
+    width:100%;
+    max-width:440px;
+    background:linear-gradient(180deg,#111,#0b0b0b);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:42px 38px;
+}
+h2{
+    text-align:center;
+    font-size:2rem;
+    font-weight:400;
+    margin-bottom:8px;
+}
+
+.subtext{
+    text-align:center;
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:28px;
+}
+
+.subtext a{
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:500;
+}
+
+input{
+    width:100%;
+    padding:14px 14px;
+    margin-bottom:18px;
+    background:#0c0c0c;
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--text);
+    font-size:14px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#6b7280;
+}
+.password-box{
+    position:relative;
+}
+
+.password-box span{
+    position:absolute;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:13px;
+    color:var(--accent);
+    cursor:pointer;
+    user-select:none;
+}
+.signup-btn{
+    width:100%;
+    margin-top:6px;
+    padding:14px;
+    font-size:15px;
+    background:var(--accent);
+    color:#000;
+    border:none;
+    border-radius:999px;
+    font-weight:600;
+    cursor:pointer;
+}
+.google-btn{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    background:#0c0c0c;
+    border:1px solid var(--border);
+    border-radius:999px;
+    color:var(--text);
+    font-size:14px;
+    cursor:pointer;
+}
+
+.footer-text{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:22px;
+}
+
+.footer-text a{
+    color:var(--accent);
+    text-decoration:none;
+}
