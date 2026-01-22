@@ -2,10 +2,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-    <link rel="stylesheet" href="{% static 'signup.css' %}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpyFood | Sign Up</title>
+
+<style>
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+:root{
+    --card:#111;
+    --border:#1f1f1f;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --accent:#f59e0b;
+}
+
+/* ================= BODY ================= */
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("{% static 'images/food-bg.jpg' %}") no-repeat center / cover;
+    color:var(--text);
+}
+
+/* ================= CARD ================= */
+.container{
+    width:100%;
+    max-width:420px;
+    background:rgba(17,17,17,0.92);
+    backdrop-filter: blur(14px);
+    padding:2.8rem 2.5rem;
+    border-radius:22px;
+    box-shadow:0 40px 80px rgba(0,0,0,0.6);
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+/* ================= TEXT ================= */
+.container h2{
+    font-size:2rem;
+    font-weight:500;
+    margin-bottom:0.6rem;
+}
+
+.subtext{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:2rem;
+}
+
+.subtext a{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+/* ================= INPUTS ================= */
+form input{
+    width:100%;
+    padding:14px 16px;
+    margin-bottom:14px;
+    border-radius:12px;
+    background:#0f0f0f;
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:14px;
+}
+
+form input::placeholder{
+    color:var(--muted);
+}
+
+/* ================= PASSWORD ================= */
+.password-box{
+    position:relative;
+}
+
+#togglePwd{
+    position:absolute;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:13px;
+    cursor:pointer;
+    color:var(--accent);
+}
+
+/* ================= BUTTONS ================= */
+.signup-btn{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border-radius:999px;
+    border:none;
+    background:var(--accent);
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signup-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(245,158,11,0.45);
+}
+
+.google-btn{
+    width:100%;
+    margin-top:16px;
+    padding:13px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#0f0f0f;
+    color:var(--text);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.google-btn:hover{
+    background:#161616;
+}
+
+/* ================= FOOTER ================= */
+.footer-text{
+    margin-top:22px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.footer-text a{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:480px){
+    .container{
+        margin:1rem;
+        padding:2.3rem 2rem;
+    }
+}
+</style>
 </head>
 
 <body>

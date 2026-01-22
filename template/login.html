@@ -2,42 +2,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>SpyFood Login</title>
-    <link rel="stylesheet" href="{% static 'login.css' %}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpyFood | Login</title>
+
+<style>
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+:root{
+    --card:#111;
+    --border:#1f1f1f;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --accent:#f59e0b;
+    --danger:#ef4444;
+}
+
+/* ================= BODY ================= */
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("{% static 'images/food-bg.jpg' %}") no-repeat center / cover;
+    color:var(--text);
+}
+
+/* ================= LOGO ================= */
+.logo{
+    position:absolute;
+    top:30px;
+    left:40px;
+    font-size:26px;
+    font-weight:700;
+    color:var(--accent);
+}
+
+/* ================= CARD ================= */
+.login-card{
+    width:100%;
+    max-width:420px;
+    background:rgba(17,17,17,0.92);
+    backdrop-filter: blur(14px);
+    padding:2.8rem 2.5rem;
+    border-radius:22px;
+    box-shadow:0 40px 80px rgba(0,0,0,0.6);
+    border:1px solid var(--border);
+}
+
+/* ================= TEXT ================= */
+.login-card h2{
+    text-align:center;
+    font-size:2rem;
+    font-weight:500;
+    margin-bottom:1.5rem;
+}
+
+/* ================= ERROR ================= */
+.error{
+    background:rgba(239,68,68,0.15);
+    color:var(--danger);
+    padding:10px;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:14px;
+    text-align:center;
+}
+
+/* ================= FORM ================= */
+label{
+    display:block;
+    font-size:14px;
+    margin-bottom:6px;
+    color:var(--muted);
+}
+
+input{
+    width:100%;
+    padding:14px 16px;
+    margin-bottom:14px;
+    border-radius:12px;
+    background:#0f0f0f;
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:14px;
+}
+
+input::placeholder{
+    color:var(--muted);
+}
+
+/* ================= EXTRA ================= */
+.forgot{
+    font-size:13px;
+    color:var(--accent);
+    text-align:right;
+    cursor:pointer;
+    margin-bottom:18px;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+    width:100%;
+    padding:14px;
+    border-radius:999px;
+    border:none;
+    background:var(--accent);
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(245,158,11,0.45);
+}
+
+/* ================= SOCIAL ================= */
+.or{
+    text-align:center;
+    margin:22px 0;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.social{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+}
+
+.social button{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:#0f0f0f;
+    color:var(--text);
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.social button:hover{
+    background:#161616;
+}
+
+/* ================= REGISTER ================= */
+.register{
+    text-align:center;
+    margin-top:22px;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.register span{
+    color:var(--accent);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:480px){
+    .login-card{
+        margin:1rem;
+        padding:2.3rem 2rem;
+    }
+    .logo{
+        left:20px;
+        top:20px;
+    }
+}
+</style>
 </head>
+
 <body>
-        <div class="logo">Spyfood</div>
-        <div class="login-card">
-            <h2>Login</h2>
 
-            {% if messages %}
-                {% for message in messages %}
-                    <p class="error">{{ message }}</p>
-                {% endfor %}
-            {% endif %}
+<div class="logo">SpyFood</div>
 
-            <form method="POST" enctype="multipart/form-data">
-                {% csrf_token %}
+<div class="login-card">
+    <h2>Login</h2>
 
-                <label>Email</label>
-                <input type="email" name="email" placeholder="username@gmail.com" required>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
 
-                <label>Password</label>
-                <input type="password" name="password" placeholder="Password" required>
-                <div class="forgot">Forgot Password?</div>
-                <button class="btn" type="submit">Sign in</button>
-                <div class="or">or continue with</div>
-                <div class="social">
-                    <button>G</button>
-                    <button>Git</button>
-                    <button>F</button>
-                </div>
-                <div class="register">
-                    Don’t have an account? <a href="{% url 'signup' %}"><span>Register for free</span></a>
-                </div>
-            </form>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <div class="forgot">Forgot Password?</div>
+
+        <button class="btn" type="submit">Sign in</button>
+
+        <div class="or">or continue with</div>
+
+        <div class="social">
+            <button>G</button>
+            <button>Git</button>
+            <button>F</button>
         </div>
-    
+
+        <div class="register">
+            Don’t have an account?
+            <a href="{% url 'signup' %}">
+                <span>Register for free</span>
+            </a>
+        </div>
+    </form>
+</div>
+
 </body>
-</html>  
+</html>

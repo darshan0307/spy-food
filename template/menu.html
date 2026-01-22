@@ -7,45 +7,138 @@
 <title>SpyFood | Menu</title>
 
 <style>
+/* ================= GLOBAL ================= */
 body {
     font-family: "Segoe UI", sans-serif;
-    background: #f8fafc;
-    padding: 40px;
+    background: linear-gradient(
+        rgba(0,0,0,0.4),
+        rgba(0,0,0,0.4)
+    ),
+    url("{% static 'images/food-bg.jpg' %}") no-repeat center center/cover;
+    padding: 0;
+    margin: 0;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.nav-links a {
+    margin-left: 22px;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #d4a373;
+}
+
+/* ================= MENU ================= */
+h1 {
+    text-align: center;
+    margin: 30px 0;
+    color: #ffffff;
+    letter-spacing: 1px;
 }
 
 .menu-box {
     max-width: 900px;
-    background: #fff;
-    padding: 20px;
-    border-radius: 10px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
 }
 
+/* ================= ITEM ================= */
 .item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 0;
+    padding: 18px 0;
     border-bottom: 1px solid #e5e7eb;
 }
 
-.controls a, .add-btn {
-    padding: 6px 12px;
+.item:last-child {
+    border-bottom: none;
+}
+
+.item strong {
+    font-size: 17px;
+    color: #111827;
+}
+
+.item span {
+    font-weight: 600;
+}
+
+/* ================= BUTTONS ================= */
+.controls a,
+.add-btn {
+    padding: 7px 14px;
     margin: 0 4px;
     background: #d4a373;
     color: #fff;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 6px;
     font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.controls a:hover,
+.add-btn:hover {
+    background: #b08968;
+    transform: translateY(-1px);
 }
 
 .remove {
     background: #ef4444;
 }
+
+.remove:hover {
+    background: #dc2626;
+}
+
 </style>
 </head>
 
 <body>
 
+<body>
+
+<!-- ================= HEADER / NAVBAR ================= -->
+<nav class="navbar">
+    <h2 class="logo">SpyFood</h2>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'cart_page' %}">Cart</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- ================= MENU ================= -->
 <h1>Menu</h1>
 
 <div class="menu-box">
@@ -59,7 +152,6 @@ body {
         </div>
 
         {% if food.id|stringformat:"s" in cart %}
-            <!-- SAME CART UI -->
             <div class="controls">
                 <a href="{% url 'update_cart' food.id 'dec' %}">−</a>
                 <span>{{ cart|get_item:food.id }}</span>
@@ -69,7 +161,6 @@ body {
                 </a>
             </div>
         {% else %}
-            <!-- ADD TO CART -->
             <form method="POST" action="{% url 'add_to_cart' food.id %}">
                 {% csrf_token %}
                 <button class="add-btn" type="submit">
@@ -80,6 +171,10 @@ body {
 
     </div>
 {% endfor %}
+
+</div>
+
+</body>
 
 </div>
 

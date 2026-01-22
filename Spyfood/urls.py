@@ -30,9 +30,12 @@ urlpatterns = [
     path('add_food/', add_food, name='add_food'),
     path('cart/add/<int:course_id>/', add_to_cart, name='add_to_cart'),
     path('add_Food/',add_food,name='add_Food'),
-    path('cart_add/', add_to_cart, name='cart_page'),
-    path('cart/', cart_page, name='cart'),
+    path('cart_add/<int:course_id>/', add_to_cart, name='add_to_cart'),
+    path('cart/', cart_page, name='cart_page'),
     path('cart/update/<int:course_id>/<str:action>/', update_cart, name='update_cart'),
+    path('checkout/', checkout_page, name='checkout_page'),
+    path('logout', logout_view, name='logout'),
+    path('confirm_order/', confirm_order, name='confirm_order'),
 ]
 
 urlpatterns+=static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

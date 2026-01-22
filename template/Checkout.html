@@ -1,0 +1,264 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpyFood | Checkout</title>
+
+<style>
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+:root{
+    --card:#111;
+    --border:#1f1f1f;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --accent:#24cfa6;
+}
+
+/* ================= BODY ================= */
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("{% static 'images/food-bg.jpg' %}") no-repeat center / cover;
+    color:var(--text);
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6rem;
+    background:rgba(0,0,0,0.75);
+    border-bottom:1px solid var(--border);
+}
+
+.logo span{
+    color:var(--accent);
+    font-size:22px;
+    font-weight:600;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:40px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:var(--accent);
+}
+
+.auth-buttons{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.auth-buttons a{
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.login{
+    color:var(--accent);
+    border:1px solid var(--accent);
+}
+
+.signup{
+    background:var(--accent);
+    color:#000;
+}
+
+/* ================= CHECKOUT CARD ================= */
+.container{
+    max-width:900px;
+    margin:5rem auto;
+    background:rgba(17,17,17,0.92);
+    backdrop-filter: blur(12px);
+    border-radius:22px;
+    padding:3.5rem 3rem;
+    box-shadow:0 40px 80px rgba(0,0,0,0.6);
+    border:1px solid var(--border);
+}
+
+.container h2{
+    font-size:2.4rem;
+    font-weight:400;
+    text-align:center;
+    margin-bottom:3rem;
+}
+
+/* ================= ITEM ================= */
+.item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.item img{
+    width:95px;
+    height:70px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.course-info{
+    flex:2;
+    margin-left:16px;
+}
+
+.course-info strong{
+    font-size:16px;
+    font-weight:500;
+}
+
+.course-info span{
+    display:block;
+    font-size:14px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.subtotal{
+    font-weight:600;
+    color:var(--accent);
+}
+
+/* ================= TOTAL ================= */
+.total{
+    display:flex;
+    justify-content:space-between;
+    margin-top:2rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--border);
+    font-size:16px;
+    font-weight:500;
+}
+
+/* ================= BUTTON ================= */
+.confirm-btn{
+    display:block;
+    margin:3rem auto 0;
+    padding:14px 42px;
+    background:var(--accent);
+    color:#000;
+    text-decoration:none;
+    border-radius:999px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.confirm-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(36,207,166,0.4);
+}
+
+/* ================= EMPTY ================= */
+.empty{
+    text-align:center;
+    padding:4rem 0;
+    color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .navbar{
+        padding:0 1.5rem;
+    }
+    .container{
+        margin:2rem 1rem;
+        padding:2.5rem 2rem;
+    }
+    .item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="navbar">
+    <div class="logo">
+        <span>SpyFood</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'cart_page' %}">Cart</a></li>
+    </ul>
+
+    <div class="auth-buttons">
+        {% if request.user.is_authenticated %}
+            <span style="font-size:14px;">Hi, {{ request.user.username }}</span>
+            <a href="{% url 'logout' %}" class="login">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="login">Login</a>
+            <a href="{% url 'signup' %}" class="signup">Sign Up</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- ================= CHECKOUT ================= -->
+<div class="container">
+    <h2>Checkout</h2>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="item">
+            <img src="{{ item.Food.image.url }}" alt="{{ item.Food.title }}">
+
+            <div class="course-info">
+                <strong>{{ item.Food.title }}</strong>
+                <span>₹{{ item.price }} × {{ item.quantity }}</span>
+            </div>
+
+            <div class="subtotal">
+                ₹{{ item.subtotal }}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="total">
+            <div>Total Items: {{ total_items }}</div>
+            <div>Total Price: ₹{{ total_price }}</div>
+        </div>
+
+        <a href="{% url 'confirm_order' %}" class="confirm-btn">
+            Confirm Order
+        </a>
+
+    {% else %}
+        <div class="empty">
+            Your cart is empty 😕
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

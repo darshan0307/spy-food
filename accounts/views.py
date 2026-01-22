@@ -31,18 +31,26 @@ def menu(request):
     })
 
     
+from django.contrib.auth import authenticate, login
+from django.contrib import messages
+from django.shortcuts import render, redirect
+
 def login_view(request):
-    if request.method.lower() == 'post':
+    if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
-        user = authenticate(username=username, password=password)
-        if user:
+
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
             login(request, user)
             return redirect('home')
-        else:
-            return render(request, 'login.html', {'info':"Invalid username and password"})
-    else:
-        return render(request, 'login.html')
+
+        messages.error(request, "Invalid username or password")
+        return redirect('login')
+
+    return render(request, 'login.html')
+
     
 def signup(request):
     if request.method == 'POST':
@@ -65,7 +73,7 @@ def signup(request):
         )
 
         messages.success(request, "Account created successfully. Please sign in.")
-        return redirect('signin')
+        return redirect('login')
 
     return render(request,'signup.html')
 
@@ -215,6 +223,55 @@ def update_cart(request, course_id, action):
 
     return redirect('cart_page')
 
+def checkout_page(request):
+    cart_items = []
+    total_items = 0
+    total_price = 0
+
+    if request.user.is_authenticated:
+        cart = Cart.objects.filter(user=request.user).first()
+        if cart:
+            for item in CartItem.objects.filter(cart=cart):
+                price = item.course.price_discounted or 0
+                subtotal = price * item.quantity
+                cart_items.append({
+                    "course": item.course,
+                    "quantity": item.quantity,
+                    "price": price,
+                    "subtotal": subtotal
+                })
+                total_items += item.quantity
+                total_price += subtotal
+    else:
+        session_cart = request.session.get('cart', {})
+        for cid, qty in session_cart.items():
+            course = Food.objects.filter(id=cid).first()
+            if not course:
+                continue
+            price = course.price_discounted or 0
+            subtotal = price * qty
+            cart_items.append({
+                "course": course,
+                "quantity": qty,
+                "price": price,
+                "subtotal": subtotal
+            })
+            total_items += qty
+            total_price += subtotal
+
+    return render(request, "checkout.html", {
+        "cart_items": cart_items,
+        "total_items": total_items,
+        "total_price": total_price
+    })
+
     
-# def logout_view(request):
-#     return redirect('Rigister')
+def logout_view(request):
+    return redirect('signup')
+
+@login_required(login_url='login')
+def confirm_order(request):
+    cart = Cart.objects.filter(user=request.user).first()
+    if cart:
+        cart.cartitem_set.all().delete()
+    return render(request, "order_success.html")
